@@ -1,0 +1,168 @@
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --accent: #ccff00; /* Vert Fluo */
+  --border: #333333;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Utilitaires */
+.app-container {
+  max-width: 450px;
+  margin: 0 auto;
+  padding-bottom: 80px; /* Espace pour la barre du bas */
+  min-height: 100vh;
+  position: relative;
+}
+
+.header {
+  padding: 20px;
+  background: linear-gradient(to bottom, #1e1e1e, #121212);
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+/* Barre de progression */
+.progress-container {
+  margin-top: 15px;
+}
+.progress-bar-bg {
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 0.5s ease;
+}
+
+/* Contenu */
+.content {
+  padding: 20px;
+}
+
+/* Checklist Items */
+.check-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--card-bg);
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.check-item:active {
+  transform: scale(0.98);
+}
+.check-item.checked span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Formulaires & Inputs */
+.card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+input {
+  width: 100%;
+  background: #000;
+  border: 1px solid #444;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box; /* Important pour ne pas dépasser */
+}
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Boutons */
+.btn-primary {
+  width: 100%;
+  background-color: var(--accent);
+  color: black;
+  font-weight: bold;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn-reset {
+  width: 100%;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* Barre de Navigation (Bas) */
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #121212;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  z-index: 100;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.nav-btn.active {
+  color: var(--accent);
+}
